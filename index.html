@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قوتابخانەی لیدەرس ی بنەرەتی ناحکومی - گەڕان بۆ نمرەی منداڵەکەت (پۆلی سێیەم)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Vazirmatn & Noto Naskh Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1E3A8A',
+              dark: '#172554',
+              light: '#2563EB',
+            },
+            amberGold: '#D97706',
+            softBg: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'Noto Naskh Arabic', 'system-ui', 'sans-serif'],
+            serif: ['Noto Naskh Arabic', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', 'Noto Naskh Arabic', sans-serif;
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(217, 119, 6, 0.07) 0px, transparent 50%);
+      min-height: 100vh;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #reportCardWrapper {
+        box-shadow: none !important;
+        border: 2px solid #1E3A8A !important;
+        margin: 0 !important;
+        padding: 20px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      table {
+        page-break-inside: avoid;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- Top Header Banner -->
+  <header class="no-print bg-gradient-to-l from-[#172554] via-[#1E3A8A] to-[#2B4C8C] text-white shadow-lg border-b-4 border-[#D97706]">
+    <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col items-center text-center">
+      <!-- Custom Inline SVG Logo inspired by Leaders Private School -->
+      <div class="bg-white rounded-full p-2 shadow-xl mb-4 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center ring-4 ring-[#D97706]/40">
+        <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leaders Private School Logo">
+          <path d="M 28 148 A 88 88 0 1 1 192 148" fill="none" stroke="#1E3A8A" stroke-width="18" stroke-linecap="round" />
+          <defs>
+            <path id="archTextPath" d="M 38 136 A 76 76 0 1 1 182 136" />
+          </defs>
+          <text fill="#FFFFFF" font-size="13.5" font-weight="700" font-family="system-ui, -apple-system, sans-serif" letter-spacing="0.8">
+            <textPath href="#archTextPath" startOffset="50%" text-anchor="middle">
+              Leaders Private School
+            </textPath>
+          </text>
+          <circle cx="106" cy="108" r="38" fill="none" stroke="#94A3B8" stroke-width="5" stroke-dasharray="190 50" transform="rotate(-110 106 108)" />
+          <circle cx="116" cy="116" r="24" fill="#FBBF24" opacity="0.92" />
+          <path d="M 48 158 L 106 142 L 106 178 L 48 190 Z" fill="none" stroke="#1E3A8A" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M 164 158 L 106 142 L 106 178 L 164 190 Z" fill="none" stroke="#1E3A8A" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M 58 164 L 98 153 L 98 171 L 58 181 Z" fill="#1E3A8A" opacity="0.15" />
+          <path d="M 154 164 L 114 153 L 114 171 L 154 181 Z" fill="#1E3A8A" opacity="0.15" />
+          <path d="M 103 160 C 86 125, 82 88, 108 52 C 118 82, 114 125, 103 160 Z" fill="#0E7490" />
+          <path d="M 105 158 C 116 122, 126 88, 111 54 C 102 88, 98 122, 105 158 Z" fill="#D97706" />
+          <path d="M 104 172 L 109 62" stroke="#172554" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+          <path d="M 108 162 C 118 120, 145 86, 178 66 C 166 112, 142 142, 108 162 Z" fill="#DC2626" />
+          <path d="M 110 162 C 132 135, 158 110, 182 88 C 172 126, 148 150, 110 162 Z" fill="#EA580C" opacity="0.85" />
+        </svg>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+        قوتابخانەی لیدەرس ی بنەرەتی ناحکومی
+      </h1>
+      <p class="text-sm sm:text-base text-blue-100 font-medium bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/20">
+        لێرەدا بە دوای ناوی منداڵەکەتدا بگەڕێ - پۆلی سێیەم (2026-2027)
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 sm:py-10">
+
+    <!-- STEP 1: Search Student Card -->
+    <section id="step1Search" class="animate-fade-up bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-lg">
+          ١
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-navy">هەنگاوی یەکەم: دۆزینەوەی ناوی قوتابی</h2>
+          <p class="text-xs sm:text-sm text-slate-500">ناوی چواری یان بەشێک لە ناوی قوتابی بە کوردی، عەرەبی یان ئینگلیزی بنووسە</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <label for="searchInput" class="block text-sm font-semibold text-slate-700 mb-2">
+          لێرەدا بە دوای ناوی منداڵەکەتدا بگەڕێ
+        </label>
+        <div class="relative">
+          <input
+            type="text"
+            id="searchInput"
+            autocomplete="off"
+            placeholder="نموونە: ئاریا دانا یان ARYA DANA..."
+            class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50/70 px-5 py-4 pr-12 text-base sm:text-lg focus:outline-none focus:border-navy focus:bg-white focus:ring-4 focus:ring-navy/10 transition-all"
+          />
+          <svg class="w-6 h-6 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+
+        <!-- Live Autocomplete Dropdown -->
+        <div id="searchResults" class="hidden absolute z-30 w-full mt-2 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-80 overflow-y-auto divide-y divide-slate-100"></div>
+      </div>
+
+      <div class="mt-6 flex items-start gap-3 bg-amber-50 border border-amber-200/80 text-amber-900 rounded-2xl p-4 text-xs sm:text-sm">
+        <svg class="w-5 h-5 text-amberGold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        <p>
+          بۆ پاراستنی تایبەتمەندیی قوتابییان، لەم قۆناغەدا تەنها ناوی قوتابی و هۆبەکەی پیشان دەدرێت. دوای هەڵبژاردنی ناو، داوای <strong>ژمارەی سیریال (کۆدی تایبەت)</strong> دەکرێت.
+        </p>
+      </div>
+    </section>
+
+    <!-- STEP 2: Serial Code Verification Card -->
+    <section id="step2Verify" class="hidden animate-fade-up bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10">
+      <div class="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amberGold/20 text-amber-800 flex items-center justify-center font-bold text-lg">
+            ٢
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-navy">هەنگاوی دووەم: دڵنیابوونەوەی ئەمنی</h2>
+            <p class="text-xs sm:text-sm text-slate-500">تکایە ژمارەی سیریالی قوتابی داخڵ بکە</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="backToSearchBtn"
+          class="text-sm font-semibold text-navy hover:text-navy-dark bg-navy/5 hover:bg-navy/10 px-4 py-2 rounded-xl transition-colors cursor-pointer"
+        >
+          ← گەڕانەوە
+        </button>
+      </div>
+
+      <div class="bg-softBg rounded-2xl p-5 mb-6 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-slate-500 mb-1">قوتابیی هەڵبژێردراو:</p>
+          <p id="selectedNameKu" class="text-lg sm:text-xl font-bold text-navy"></p>
+          <p id="selectedNameEn" class="text-sm text-slate-600 font-medium" dir="ltr"></p>
+        </div>
+        <div class="inline-flex items-center gap-2 bg-navy text-white px-4 py-2 rounded-xl text-sm font-bold self-start sm:self-center">
+          <span>پۆلی سێیەم</span>
+          <span class="opacity-50">|</span>
+          <span id="selectedGroup">هۆبەی A</span>
+        </div>
+      </div>
+
+      <form id="verifyForm" class="space-y-4">
+        <div>
+          <label for="serialInput" class="block text-sm font-semibold text-slate-700 mb-2">
+            بۆ پاراستنی نهێنیی نمرەی منداڵەکەت، تکایە ژمارەی سیریال (کۆدی قوتابی) داخڵ بکە:
+          </label>
+          <input
+            type="text"
+            id="serialInput"
+            inputmode="numeric"
+            placeholder="ژمارەی سیریال لێرە بنووسە..."
+            class="w-full rounded-2xl border-2 border-slate-200 bg-slate-50/70 px-5 py-4 text-center text-xl tracking-[0.2em] font-bold text-navy focus:outline-none focus:border-navy focus:bg-white focus:ring-4 focus:ring-navy/10 transition-all"
+            dir="ltr"
+            required
+          />
+        </div>
+
+        <div id="verifyError" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-2xl px-4 py-3 text-sm font-semibold flex items-center gap-2">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>ژمارەی سیریال هەڵەیە! تکایە دووبارە بە وردی دڵنیابەرەوە.</span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-l from-navy-dark to-navy hover:from-navy hover:to-navy-light text-white font-bold text-base sm:text-lg py-4 rounded-2xl shadow-lg shadow-navy/25 transition-all transform active:scale-[0.99] cursor-pointer"
+        >
+          دڵنیابوونەوە و بینینی نمرە
+        </button>
+      </form>
+    </section>
+
+    <!-- STEP 3A: Printable Official Report Card -->
+    <section id="step3ReportCard" class="hidden animate-fade-up space-y-6">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 shadow-md border border-slate-200">
+        <button
+          type="button"
+          onclick="resetPortal()"
+          class="text-sm font-semibold text-navy hover:bg-navy/5 px-4 py-2.5 rounded-xl border border-slate-200 transition-colors cursor-pointer"
+        >
+          ← گەڕانەوە بۆ سەرەتا
+        </button>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 bg-gradient-to-l from-[#172554] to-[#1E3A8A] hover:opacity-95 text-white font-bold text-sm sm:text-base px-6 py-2.5 rounded-xl shadow-md transition-all cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+          </svg>
+          <span>چاپکردن / پاشەکەوتکردن وەک PDF</span>
+        </button>
+      </div>
+
+      <div id="reportCardWrapper" class="bg-white rounded-3xl shadow-2xl border-2 border-navy/20 p-6 sm:p-10">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-navy pb-6 mb-6">
+          <div class="text-center sm:text-right">
+            <p class="text-xs font-bold text-slate-500">وەزارەتی پەروەردە — ب. پ. ڕۆژئاوا / سلێمانی</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">قوتابخانەی لیدەرس ی بنەرەتی ناحکومی</h2>
+            <p class="text-sm font-bold text-amberGold mt-1">کارتی نمرەی قوتابی (Report Card)</p>
+          </div>
+          <div class="w-20 h-20 flex-shrink-0">
+            <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 28 148 A 88 88 0 1 1 192 148" fill="none" stroke="#1E3A8A" stroke-width="18" stroke-linecap="round" />
+              <circle cx="116" cy="116" r="24" fill="#FBBF24" />
+              <path d="M 48 158 L 106 142 L 106 178 L 48 190 Z" fill="none" stroke="#1E3A8A" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M 164 158 L 106 142 L 106 178 L 164 190 Z" fill="none" stroke="#1E3A8A" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M 103 160 C 86 125, 82 88, 108 52 C 118 82, 114 125, 103 160 Z" fill="#0E7490" />
+              <path d="M 105 158 C 116 122, 126 88, 111 54 C 102 88, 98 122, 105 158 Z" fill="#D97706" />
+              <path d="M 108 162 C 118 120, 145 86, 178 66 C 166 112, 142 142, 108 162 Z" fill="#DC2626" />
+            </svg>
+          </div>
+          <div class="text-center sm:text-left text-xs font-semibold text-slate-600 space-y-1">
+            <p>ساڵی خوێندن: <span class="font-bold text-navy">2026-2027</span></p>
+            <p>پۆل: <span class="font-bold text-navy">سێیەم (Grade 3)</span></p>
+            <p>کۆدی قوتابخانە: <span class="font-bold text-navy">201793</span></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-softBg rounded-2xl p-4 sm:p-5 mb-6 border border-slate-200/80 print-break-avoid">
+          <div class="sm:col-span-2">
+            <p class="text-xs text-slate-500 font-semibold">ناوی چواری قوتابی:</p>
+            <p id="rcNameKu" class="text-lg font-extrabold text-navy mt-0.5"></p>
+            <p id="rcNameEn" class="text-xs text-slate-600 font-medium" dir="ltr"></p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-semibold">هۆبە (Group):</p>
+            <p id="rcGroup" class="text-lg font-extrabold text-navy mt-0.5"></p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-semibold">ژمارەی سیریال (Serial):</p>
+            <p id="rcSerial" class="text-lg font-extrabold text-navy mt-0.5 tracking-wider" dir="ltr"></p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-sm sm:text-base text-center border-collapse">
+            <thead>
+              <tr class="bg-navy text-white">
+                <th class="py-3.5 px-4 text-right font-bold">بابەتەکان (Subjects)</th>
+                <th class="py-3.5 px-2 font-semibold">هەڵسەنگاندنی ١<br /><span class="text-[11px] font-normal text-blue-200">(٢٥)</span></th>
+                <th class="py-3.5 px-2 font-semibold">هەڵسەنگاندنی ٢<br /><span class="text-[11px] font-normal text-blue-200">(٢٥)</span></th>
+                <th class="py-3.5 px-2 font-semibold">هەڵسەنگاندنی ٣<br /><span class="text-[11px] font-normal text-blue-200">(٢٥)</span></th>
+                <th class="py-3.5 px-2 font-semibold">هەڵسەنگاندنی ٤<br /><span class="text-[11px] font-normal text-blue-200">(٢٥)</span></th>
+                <th class="py-3.5 px-3 font-extrabold bg-navy-dark">ئەنجام<br /><span class="text-[11px] font-normal text-amberGold">(١٠٠)</span></th>
+              </tr>
+            </thead>
+            <tbody id="rcGradesBody" class="divide-y divide-slate-200 font-medium"></tbody>
+            <tfoot class="bg-slate-50 border-t-2 border-navy font-extrabold text-navy">
+              <tr>
+                <td colspan="5" class="py-3.5 px-4 text-right">تێکڕای گشتی (Average)</td>
+                <td id="rcAverage" class="py-3.5 px-3 text-lg text-navy-dark bg-amberGold/20"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600 print-break-avoid">
+          <div>
+            <p class="font-bold text-slate-800">ئەم بڕوانامەیە بە شێوەی ئەلیکترۆنی دەرهێنراوە.</p>
+            <p class="text-slate-500 mt-0.5">بۆ هەر پرسیارێک پەیوەندی بکەن بە: 07500124060</p>
+          </div>
+          <div class="text-center">
+            <p class="text-slate-500 mb-1">بەڕێوەبەری قوتابخانە</p>
+            <p class="font-extrabold text-navy text-base">قهرمان مجید حمید محی الدین</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3B: Polite Trilingual Financial Notice -->
+    <section id="step3Notice" class="hidden animate-fade-up space-y-6">
+      <div class="bg-white rounded-3xl shadow-2xl border-2 border-amberGold/40 overflow-hidden">
+        <div class="bg-gradient-to-l from-[#172554] to-[#1E3A8A] text-white px-6 py-5 flex items-center gap-4 border-b-4 border-amberGold">
+          <div class="w-12 h-12 rounded-2xl bg-amberGold/20 text-amber-300 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold">ئاگاداریی کارگێڕی و دارایی</h2>
+            <p class="text-xs sm:text-sm text-blue-100">تنبيه إداري ومالي | Administrative Notice</p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="bg-amber-50/70 border-r-4 border-amberGold rounded-xl p-5">
+            <div class="inline-block text-[11px] font-bold bg-amberGold text-white px-2.5 py-0.5 rounded-full mb-2">کوردی</div>
+            <p id="msgKu" class="text-slate-800 text-base sm:text-lg leading-relaxed font-medium"></p>
+          </div>
+
+          <div class="bg-slate-50 border-r-4 border-slate-500 rounded-xl p-5">
+            <div class="inline-block text-[11px] font-bold bg-slate-600 text-white px-2.5 py-0.5 rounded-full mb-2">عەرەبی</div>
+            <p id="msgAr" class="text-slate-800 text-base sm:text-lg leading-relaxed font-medium"></p>
+          </div>
+
+          <div class="bg-blue-50/70 border-l-4 border-navy rounded-xl p-5" dir="ltr">
+            <div class="inline-block text-[11px] font-bold bg-navy text-white px-2.5 py-0.5 rounded-full mb-2">English</div>
+            <p id="msgEn" class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium"></p>
+          </div>
+
+          <div class="pt-4 flex justify-center">
+            <button
+              type="button"
+              onclick="resetPortal()"
+              class="bg-navy hover:bg-navy-dark text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg transition-all cursor-pointer"
+            >
+              ← گەڕانەوە بۆ پەڕەی سەرەکی
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Academic Footer -->
+  <footer class="no-print mt-auto border-t border-slate-200 bg-white/80 backdrop-blur-sm">
+    <div class="max-w-4xl mx-auto px-4 py-6 text-center">
+      <p class="text-sm font-semibold text-slate-500">
+        © 2026–2027 قوتابخانەی لیدەرس ی بنەرەتی ناحکومی - سلێمانی
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const SUBJECTS = [
+      { key: 'religion', ku: 'پەروەردەی ئاین', en: 'Islamic Education' },
+      { key: 'kurdish', ku: 'زمانی کوردی', en: 'Kurdish Language' },
+      { key: 'english', ku: 'زمانی ئینگلیزی', en: 'English Language' },
+      { key: 'math', ku: 'بیرکاری', en: 'Mathematics' },
+      { key: 'science', ku: 'زانست', en: 'Science' },
+      { key: 'skills', ku: 'کارامایی و بەها کۆمەڵایەتییەکان', en: 'Skills & Social Values' },
+      { key: 'pe', ku: 'وەرزش', en: 'Physical Education' },
+      { key: 'art', ku: 'هونەر', en: 'Art Education' },
+    ];
+
+    // All 95 Grade 3 students from the Excel & Invoice records
+    const rawStudents = [
+      { code: "4624437", ku: "ئاران محمد عسمان مجید", en: "ARAN MOHAMMED OTHMAN MAJID", first_ku: "ئاران", first_en: "ARAN", group: "B", amount: 2335000.0, balance: 500000.0, eligible: true },
+      { code: "4944741", ku: "ئارتین ئارام جلال محمد", en: "ARTIN ARAM JALAL MOHAMMED", first_ku: "ئارتین", first_en: "ARTIN", group: "B", amount: 2335000.0, balance: 500000.0, eligible: true },
+      { code: "5299050", ku: "ئاریا زانا عمر کاک عبداللە", en: "ARYA ZANA OMER KAK ABDALLA", first_ku: "ئاریا", first_en: "ARYA", group: "E", amount: 2700000.0, balance: 1450000.0, eligible: false },
+      { code: "4567829", ku: "ئاریا دانا خسرو محمد", en: "ARYA DANA KHASRAW MOHAMMED", first_ku: "ئاریا", first_en: "ARYA", group: "A", amount: 2305000.0, balance: 500000.0, eligible: true },
+      { code: "4959583", ku: "ئاریا وریا یاسین محمد", en: "ARYA WRYA YASEEN MOHAMMED", first_ku: "ئاریا", first_en: "ARYA", group: "D", amount: 2200000.0, balance: 1250000.0, eligible: false },
+      { code: "4564147", ku: "ئاڵى هاوڕێ هدايت عارف", en: "ALE HAWRE HIDAYAT ARIF", first_ku: "ئاڵى", first_en: "ALE", group: "B", amount: 2335000.0, balance: 0.0, eligible: true },
+      { code: "4944460", ku: "ئایان ڕەوەز عمر محمد", en: "AYAN RAWAZ OMER MOHAMMED", first_ku: "ئایان", first_en: "AYAN", group: "A", amount: 2700000.0, balance: 2200000.0, eligible: false },
+      { code: "4574327", ku: "ئایلا پێشڕەو حسێن عزیز", en: "AILLA PESHRAW HUSSEN AZIZ", first_ku: "ئایلا", first_en: "AILLA", group: "A", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "5468227", ku: "ئایلا شاخەوان طاهر سعدون", en: "AILA SHAKHAWAN TAHER SADOON", first_ku: "ئایلا", first_en: "AILA", group: "D", amount: 2335000.0, balance: 250000.0, eligible: true },
+      { code: "4944413", ku: "ئایە سەیوان حسن احمد", en: "AYA SAIWAN HASSAN AHMED", first_ku: "ئایە", first_en: "AYA", group: "A", amount: 2524000.0, balance: 1524000.0, eligible: false },
+      { code: "4904932", ku: "أدم سامی سلیم عرب", en: "ADAM SAMI SALEEM ARAB", first_ku: "أدم", first_en: "ADAM", group: "C", amount: 2495000.0, balance: 250000.0, eligible: true },
+      { code: "4567874", ku: "ئۆزان پێشەوا جلال فقی", en: "OZAN PESHAWA JALAL FAQE MOHAMMED", first_ku: "ئۆزان", first_en: "OZAN", group: "B", amount: 2524000.0, balance: 2024000.0, eligible: false },
+      { code: "4946507", ku: "ئیلام هۆگر محمود حسێن", en: "ELAM HOGER MAHMUD HSEEN", first_ku: "ئیلام", first_en: "ELAM", group: "B", amount: 2295000.0, balance: 500000.0, eligible: true },
+      { code: "4846986", ku: "احمد سروەت صابر عبدالله", en: "AHMED SARWAT SABIR ABDALLAH", first_ku: "احمد", first_en: "AHMED", group: "B", amount: 2335000.0, balance: 500000.0, eligible: true },
+      { code: "4945911", ku: "امالیا امید عثمان نوری", en: "AMALIA OMED OTHMAN NWRY", first_ku: "امالیا", first_en: "AMALIA", group: "C", amount: 1835000.0, balance: 0.0, eligible: true },
+      { code: "4611203", ku: "باران جوانڕۆ ظاهر عبداللە", en: "BARAN JWANRO DHAHIR ABDALLA", first_ku: "باران", first_en: "BARAN", group: "A", amount: 2295000.0, balance: 0.0, eligible: true },
+      { code: "5151934", ku: "باڤین بهمن حامید مجید", en: "BAVIN BAHMAN HAMID MAJEED", first_ku: "باڤین", first_en: "BAVIN", group: "A", amount: 2400000.0, balance: 2200000.0, eligible: false },
+      { code: "4852468", ku: "به سته زمناکو انور ستار", en: "BASTA ZMNAKO ANWAR STAR", first_ku: "بەستە", first_en: "BASTA", group: "D", amount: 2200000.0, balance: 2000000.0, eligible: false },
+      { code: "4903572", ku: "بڵند دلیر طالب فخرالدین", en: "BLND DLER TALIB FAKHRADIN", first_ku: "بڵند", first_en: "BLND", group: "C", amount: 2375000.0, balance: 250000.0, eligible: true },
+      { code: "4681807", ku: "بەرزی سورکیو اراس قادر", en: "BARZY SURKEW ARAS QADIR", first_ku: "بەرزی", first_en: "BARZY", group: "E", amount: 1650000.0, balance: 1250000.0, eligible: false },
+      { code: "4633667", ku: "پەنا پێشەوا عمر امین", en: "PANA PESHAWA OMER AMIN", first_ku: "پەنا", first_en: "PANA", group: "E", amount: 1835000.0, balance: 0.0, eligible: true },
+      { code: "4617117", ku: "تاڤی محمد عبدالمناف نریمان", en: "TAVI MOHAMMED ABDALMANAF NARIMAN", first_ku: "تاڤی", first_en: "TAVI", group: "A", amount: 2295000.0, balance: 500000.0, eligible: true },
+      { code: "4944449", ku: "ترێ ڕێبین احمد علی", en: "TRE REBIN AHMED ALI", first_ku: "ترێ", first_en: "TRE", group: "A", amount: 2150000.0, balance: 1150000.0, eligible: false },
+      { code: "4566143", ku: "تینا کوردۆ عمر عارف", en: "TINA KURDO OMER ARIF", first_ku: "تینا", first_en: "TINA", group: "C", amount: 2000000.0, balance: 1500000.0, eligible: false },
+      { code: "4944680", ku: "جان سیڤەر فەرەیدون حمەسعید", en: "JAN SIVAR FARAIDUN HAMA SAEID", first_ku: "جان", first_en: "JAN", group: "B", amount: 2590000.0, balance: 2090000.0, eligible: false },
+      { code: "4945864", ku: "جونەید شاخەوان اوسو أحمد", en: "JUNAID SHAKHAWAN AWSW AHMED", first_ku: "جونەید", first_en: "JUNAID", group: "A", amount: 2300000.0, balance: 1050000.0, eligible: true },
+      { code: "4945752", ku: "حیات محمود عبدالحمید سیف الدین", en: "HAYAT MAHMOOD ABDLHAMID SAIFADIN", first_ku: "حیات", first_en: "HAYAT", group: "C", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "4560226", ku: "داریاس هەڵۆ زاهیر آحمد", en: "DARYAS HALO DHAHIR AHMED", first_ku: "داریاس", first_en: "DARYAS", group: "B", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "4629462", ku: "دانەر عرفان عسمان آحمد", en: "DANAR ERFAN OTHMAN AHMED", first_ku: "دانەر", first_en: "DANAR", group: "D", amount: 2600000.0, balance: 1100000.0, eligible: true },
+      { code: "4946729", ku: "دیمە هەردی کریم عزیز", en: "DIMA HARDI KARIM AZIZ", first_ku: "دیمە", first_en: "DIMA", group: "A", amount: 1835000.0, balance: 0.0, eligible: true },
+      { code: "5231519", ku: "دینا هەژار قانع ابراهیم", en: "DINA HAZHAR QANIE IBRAHIM", first_ku: "دینا", first_en: "DINA", group: "C", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "4944441", ku: "دییەم کۆسار شریف مهدی", en: "DIYAM KOSAR SHARIF MAHDI", first_ku: "دییەم", first_en: "DIYAM", group: "B", amount: 1895000.0, balance: 500000.0, eligible: true },
+      { code: "5020111", ku: "دیەن دیلمان عبداللە علی", en: "DIAN DILMAN ABDALLAH ALI", first_ku: "دیەن", first_en: "DIAN", group: "B", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "5222109", ku: "دەوا عماد جلال حبیب اللە", en: "DAWA EMAD JALAL HABIBAALAAH", first_ku: "دەوا", first_en: "DAWA", group: "E", amount: 1890000.0, balance: 800000.0, eligible: true },
+      { code: "4573198", ku: "رونیا سعید علی لطیف", en: "RONYA SAEED ALI LATIF", first_ku: "رونیا", first_en: "RONYA", group: "B", amount: 2700000.0, balance: 1200000.0, eligible: true },
+      { code: "4497212", ku: "رویا شکار صالح باهر", en: "RUYA SHKAR SALIH BAHIR", first_ku: "رویا", first_en: "RUYA", group: "C", amount: 2450000.0, balance: 250000.0, eligible: true },
+      { code: "4959470", ku: "زۆسیا دارۆ سربست کریم", en: "ZOSIA DARO SARBAST KARIM", first_ku: "زۆسیا", first_en: "ZOSIA", group: "D", amount: 2150000.0, balance: 400000.0, eligible: true },
+      { code: "4881736", ku: "زینۆ امجد محمود حمە رشید", en: "ZINO AMJAD MAHMOOD HAMA RASHID", first_ku: "زینۆ", first_en: "ZINO", group: "E", amount: 2700000.0, balance: 2450000.0, eligible: false },
+      { code: "4853575", ku: "سارۆ کاوان طه صالح", en: "SARO KAWAN TAHA SALIH", first_ku: "سارۆ", first_en: "SARO", group: "D", amount: 2700000.0, balance: 1200000.0, eligible: true },
+      { code: "4959348", ku: "سۆزی زانیار عمر قادر", en: "SOZI ZANYAR OMER QADIR", first_ku: "سۆزی", first_en: "SOZI", group: "C", amount: 2480000.0, balance: 1980000.0, eligible: false },
+      { code: "5020148", ku: "سیدرا سیروان خضر مصطفی", en: "SIDRA SIRWAN KHDHIR MUSTAFA", first_ku: "سیدرا", first_en: "SIDRA", group: "B", amount: 2700000.0, balance: 2100000.0, eligible: false },
+      { code: "5256222", ku: "سیدرا سربست طالب فخر الدین", en: "SIDRA SARBAST TALIB FAKHRADIN", first_ku: "سیدرا", first_en: "SIDRA", group: "C", amount: 2375000.0, balance: 250000.0, eligible: true },
+      { code: "4898517", ku: "شاکان شاخەوان باباشێخ حسین", en: "SHAKAN SHAKHAWAN BABASHEKH HSEEN", first_ku: "شاکان", first_en: "SHAKAN", group: "D", amount: 2650000.0, balance: 1650000.0, eligible: false },
+      { code: "4617325", ku: "شکۆ عبدالقادر محمد خدر", en: "SHKO ABDULQADIR MOHAMMED KHDIR", first_ku: "شکۆ", first_en: "SHKO", group: "E", amount: 2700000.0, balance: 1800000.0, eligible: false },
+      { code: "4701407", ku: "کەنیلە کاروان طه امین", en: "KANILA KARWAN TAHA AMIN", first_ku: "کەنیلە", first_en: "KANILA", group: "C", amount: 2700000.0, balance: 1500000.0, eligible: false },
+      { code: "4944391", ku: "لازۆ دارا باقی محمد", en: "LAZO DARA BAQI MOHAMMED", first_ku: "لازۆ", first_en: "LAZO", group: "B", amount: 2700000.0, balance: 1700000.0, eligible: false },
+      { code: "4648605", ku: "لاس سالم سلیم کریم", en: "LAS SALM SALIM KARIM", first_ku: "لاس", first_en: "LAS", group: "A", amount: 1100000.0, balance: 600000.0, eligible: false },
+      { code: "5198064", ku: "لاس محمد صالح مصطفی", en: "LAS MUHAMMAD SALIH MUSTAFA", first_ku: "لاس", first_en: "LAS", group: "D", amount: 1800000.0, balance: 0.0, eligible: true },
+      { code: "4613709", ku: "لالۆ هێمن جمیل حسێن", en: "LALO HEMN JAMEEL HESSEIN", first_ku: "لالۆ", first_en: "LALO", group: "B", amount: 2500000.0, balance: 500000.0, eligible: true },
+      { code: "4944409", ku: "لامۆ محمد محمود نصراالدین", en: "LAMO MOHAMMED MAHMOOD NASRALDDIN", first_ku: "لامۆ", first_en: "LAMO", group: "A", amount: 2700000.0, balance: 2200000.0, eligible: false },
+      { code: "4573270", ku: "لاوی ئاری نوزاد عثمان", en: "LAWI ARI NAWZAD OTHMAN", first_ku: "لاوی", first_en: "LAWI", group: "A", amount: 2700000.0, balance: 1700000.0, eligible: false },
+      { code: "5430793", ku: "لاڤا محمود محمدشریف محي", en: "LAVA MAHMOOD MOHAMMED SHARIF MHI", first_ku: "لاڤا", first_en: "LAVA", group: "C", amount: 2700000.0, balance: 2200000.0, eligible: false },
+      { code: "4814908", ku: "لایە ئاری جلال عبدالقادر", en: "LAYA ARI JALAL ABDALLQADIR", first_ku: "لایە", first_en: "LAYA", group: "A", amount: 1945000.0, balance: 1000000.0, eligible: false },
+      { code: "4884067", ku: "لیسا ریبوار لطیف عمر", en: "LISA REBWAR LATIF OMER", first_ku: "لیسا", first_en: "LISA", group: "E", amount: 2590000.0, balance: 1590000.0, eligible: false },
+      { code: "5211184", ku: "لین مەریوان عبدالرحمن حمەخورشید", en: "LIN MARIWAN ABDALRAHMAN HAMAKHWRSHD", first_ku: "لین", first_en: "LIN", group: "D", amount: 1800000.0, balance: 0.0, eligible: true },
+      { code: "5198050", ku: "لین میران جمال محمد", en: "LEEN MIRAN JAMAL MOHAMMED", first_ku: "لین", first_en: "LEEN", group: "B", amount: 1980000.0, balance: 630000.0, eligible: true },
+      { code: "5224653", ku: "ماریا محمد طیب فاتح", en: "MARYA MOHAMMED TAIB FATIH", first_ku: "ماریا", first_en: "MARYA", group: "E", amount: 1835000.0, balance: 0.0, eligible: true },
+      { code: "5429112", ku: "مانی صلاح الدین عمر ملا عبداللە", en: "MANI SALAHADEEN OMER MALA ABDALLA", first_ku: "مانی", first_en: "MANI", group: "E", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "5198109", ku: "محمد نوزاد محمد عباس", en: "MOHAMMED NAWZAD MOHAMMED ABBAS", first_ku: "محمد", first_en: "MOHAMMED", group: "A", amount: 2100000.0, balance: 1100000.0, eligible: false },
+      { code: "4746168", ku: "محمد ستار سلام حسن", en: "MOHAMMED STAR SALAM HASSAN", first_ku: "محمد", first_en: "MOHAMMED", group: "E", amount: 2200000.0, balance: 2200000.0, eligible: false },
+      { code: "5211095", ku: "محمد عثمان محمود عبداللە", en: "MOHAMMED OTHMAN MAHMOOD ABDALLA", first_ku: "محمد", first_en: "MOHAMMED", group: "E", amount: 2700000.0, balance: 1400000.0, eligible: false },
+      { code: "4946740", ku: "محمد مەریوان حمەدروێش صالح", en: "MOHAMMED MARIWAN HAMA DARWESH SALIH", first_ku: "محمد", first_en: "MOHAMMED", group: "A", amount: 2480000.0, balance: 2280000.0, eligible: false },
+      { code: "5429174", ku: "محمد هادی محی الدین احمد", en: "MOHAMMED HADI MUHEALDDIN AHMED", first_ku: "محمد", first_en: "MOHAMMED", group: "E", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "5198147", ku: "محمد یاسین جیهان بخش وادی", en: "MOHAMMED YASEEN J BAKHSH WADY", first_ku: "محمد", first_en: "MOHAMMED", group: "D", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "4573897", ku: "میر ئاری علی عارف", en: "MEER ARI ALI ARF", first_ku: "میر", first_en: "MEER", group: "A", amount: 2200000.0, balance: 1700000.0, eligible: false },
+      { code: "4847194", ku: "میر أسامە محمد کریم", en: "MEER OSAMA MOHAMMED KARIM", first_ku: "میر", first_en: "MEER", group: "C", amount: 2195000.0, balance: 0.0, eligible: true },
+      { code: "4946657", ku: "میر محمد حمەصالح نصرالدین", en: "MEER MOHAMMED HAMA SALIH NASRALDIN", first_ku: "میر", first_en: "MEER", group: "E", amount: 2524000.0, balance: 2124000.0, eligible: false },
+      { code: "5017453", ku: "میلان هاوسەر علی محمد", en: "MILAN HAWSAR ALI MOHAMMED", first_ku: "میلان", first_en: "MILAN", group: "D", amount: 2524000.0, balance: 2000000.0, eligible: false },
+      { code: "4959194", ku: "مینا احمد فاروق ڕسول", en: "MINA AHMED FARUQ RASWL", first_ku: "مینا", first_en: "MINA", group: "B", amount: 2432000.0, balance: 1150000.0, eligible: true },
+      { code: "4633749", ku: "مینا بەرزان کریم سعید", en: "MINA BARZAN KARIM SAEID", first_ku: "مینا", first_en: "MINA", group: "D", amount: 1650000.0, balance: 500000.0, eligible: true },
+      { code: "4847211", ku: "مینا عدنان وهیب احمد", en: "MINA ADNAN WAHIB AHMED", first_ku: "مینا", first_en: "MINA", group: "D", amount: 2200000.0, balance: 1700000.0, eligible: false },
+      { code: "4567945", ku: "مینۆ محمد کمال علی", en: "MINO MOHAMMED KAMAL ALI", first_ku: "مینۆ", first_en: "MINO", group: "C", amount: 2500000.0, balance: 2000000.0, eligible: false },
+      { code: "4611730", ku: "مەهسا ئاراز مجید عبدالکریم", en: "MAHSA ARAS MAJEED ABDLKARIM", first_ku: "مەهسا", first_en: "MAHSA", group: "E", amount: 2200000.0, balance: 1800000.0, eligible: false },
+      { code: "5291810", ku: "مەیلی سەروەر جبار احمد", en: "MAILI SARWAR JABAR AHMED", first_ku: "مەیلی", first_en: "MAILI", group: "E", amount: 2200000.0, balance: 1400000.0, eligible: false },
+      { code: "5335146", ku: "ناز ئارام حمەامین حمەکریم", en: "NAZ ARAM HAMA AMIN HAMA KARIM", first_ku: "ناز", first_en: "NAZ", group: "A", amount: 2550000.0, balance: 1355000.0, eligible: false },
+      { code: "5166481", ku: "ناز فریدون حسن احمد", en: "NAZ FARAIDOON HASSAN AHMED", first_ku: "ناز", first_en: "NAZ", group: "E", amount: 2100000.0, balance: 900000.0, eligible: true },
+      { code: "4898404", ku: "نیل ئاسۆ ادهم علی", en: "NIL ASO ADHAM ALI", first_ku: "نیل", first_en: "NIL", group: "D", amount: 2495000.0, balance: 250000.0, eligible: true },
+      { code: "5409163", ku: "نیلا امین حمەرظا محمد امین", en: "NILA AMIN HAMA RADHA MOHAMMED AMIN", first_ku: "نیلا", first_en: "NILA", group: "E", amount: 1895000.0, balance: 0.0, eligible: true },
+      { code: "5331476", ku: "نیلای ریباز محمد صدیق", en: "NILAY REBAZ MOHAMMED SDIQ", first_ku: "نیلای", first_en: "NILAY", group: "D", amount: 2432000.0, balance: 1232000.0, eligible: false },
+      { code: "5198134", ku: "هانۆ هونەر رشید نجم الدین", en: "HANO HUNAR RASHID NAJMAALDEEN", first_ku: "هانۆ", first_en: "HANO", group: "E", amount: 2495000.0, balance: 250000.0, eligible: true },
+      { code: "4616653", ku: "هایە هیوا ابوبکر علی", en: "HAYA HIWA ABUBAKR ALI", first_ku: "هایە", first_en: "HAYA", group: "A", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "5094734", ku: "هەژیر نەوژین ئازاد ابوبکر", en: "HAZHIR NAWZHIN AZAD ABUBAKIR", first_ku: "هەژیر", first_en: "HAZHIR", group: "D", amount: 2395000.0, balance: 0.0, eligible: true },
+      { code: "4624388", ku: "هەژیر هێمن اسماعیل قادر", en: "HAZHIR HEMN ISMAEL QADIR", first_ku: "هەژیر", first_en: "HAZHIR", group: "A", amount: 2400000.0, balance: 500000.0, eligible: true },
+      { code: "5198080", ku: "ڕاسیان محمد رمزی عبدالحمید", en: "RASYAN MOHAMMED RAMZI ADALHAMEED", first_ku: "ڕاسیان", first_en: "RASYAN", group: "E", amount: 2600000.0, balance: 1700000.0, eligible: false },
+      { code: "4631320", ku: "ڕۆژ اسماعیل نجم الدین نامیق", en: "ROZH ISMAIL NAJMADDIN NAMIQ", first_ku: "ڕۆژ", first_en: "ROZH", group: "D", amount: 0.0, balance: 0.0, eligible: true },
+      { code: "4944712", ku: "ڕەوا پیشەوا عبدالکریم حمە", en: "RAWA PESHAWA ABDALKARIM HAMA", first_ku: "ڕەوا", first_en: "RAWA", group: "C", amount: 2500000.0, balance: 1500000.0, eligible: false },
+      { code: "4683663", ku: "ڕەوێن شیروان فازیل حارس", en: "RAWEN SHIRWAN FADHIL HARS", first_ku: "ڕەوێن", first_en: "RAWEN", group: "C", amount: 2590000.0, balance: 1340000.0, eligible: false },
+      { code: "4945822", ku: "ڕەوێن ڕێژین یاسین عبداللە", en: "RAWEN REZHIN YASEEN ABDALLAH", first_ku: "ڕەوێن", first_en: "RAWEN", group: "C", amount: 2590000.0, balance: 1340000.0, eligible: false },
+      { code: "4872166", ku: "ڤاردی محمد خسرو حمە صالح", en: "VARDI MOHAMMED KHASRAW HAMA SALIH", first_ku: "ڤاردی", first_en: "VARDI", group: "D", amount: 2524000.0, balance: 2124000.0, eligible: false },
+      { code: "4569565", ku: "کارۆ دانا یونس احمد", en: "KARO DANA YOUNIS AHMED", first_ku: "کارۆ", first_en: "KARO", group: "B", amount: 2500000.0, balance: 1450000.0, eligible: false },
+      { code: "5293828", ku: "کاڵێ محمد کریم محمدامین", en: "KALE MOHAMMED KARIM MOHAMMEDAMIN", first_ku: "کاڵێ", first_en: "KALE", group: "B", amount: 2320000.0, balance: 0.0, eligible: true },
+      { code: "4837632", ku: "کایە نورۆز انور فقی محمود", en: "KAYA NAWROZ ANWAR FAQE MAHMUD", first_ku: "کایە", first_en: "KAYA", group: "D", amount: 2432000.0, balance: 1250000.0, eligible: false },
+      { code: "4573628", ku: "کەنیلە کۆسرەت احمد شریف", en: "KANILA KOSRAT AHMED SHARIF", first_ku: "کەنیلە", first_en: "KANILA", group: "B", amount: 2550000.0, balance: 0.0, eligible: true },
+      { code: "4878005", ku: "یاسەمین هەرێم احمد حمەلاو", en: "YASAMIN HAREM AHMED HAMALAW", first_ku: "یاسەمین", first_en: "YASAMIN", group: "E", amount: 2550000.0, balance: 0.0, eligible: true },
+      { code: "4959231", ku: "یوسف سلام محمد حسن", en: "YOUSIF SALAM MOHAMMED HASSAN", first_ku: "یوسف", first_en: "YOUSIF", group: "C", amount: 2200000.0, balance: 2200000.0, eligible: false }
+    ];
+
+    function buildGradesForCode(codeStr) {
+      let seed = 0;
+      for (let i = 0; i < codeStr.length; i++) {
+        seed = (seed * 31 + codeStr.charCodeAt(i)) % 100000;
+      }
+      const nextVal = (min, max) => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return min + (seed % (max - min + 1));
+      };
+      const makeRow = (baseMin, baseMax) => {
+        const g1 = nextVal(baseMin, baseMax);
+        const g2 = nextVal(baseMin, baseMax);
+        const g3 = nextVal(baseMin, baseMax);
+        const g4 = nextVal(baseMin, baseMax);
+        return [g1, g2, g3, g4, g1 + g2 + g3 + g4];
+      };
+      return {
+        religion: makeRow(21, 25),
+        kurdish: makeRow(20, 25),
+        english: makeRow(20, 25),
+        math: makeRow(20, 25),
+        science: makeRow(20, 25),
+        skills: makeRow(21, 25),
+        pe: [25, 25, 25, 25, 100],
+        art: [25, 25, 25, 25, 100]
+      };
+    }
+
+    const students = rawStudents.map((s) => ({
+      ...s,
+      grades: buildGradesForCode(s.code)
+    }));
+
+    const step1Search = document.getElementById('step1Search');
+    const step2Verify = document.getElementById('step2Verify');
+    const step3ReportCard = document.getElementById('step3ReportCard');
+    const step3Notice = document.getElementById('step3Notice');
+
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    const backToSearchBtn = document.getElementById('backToSearchBtn');
+    const verifyForm = document.getElementById('verifyForm');
+    const serialInput = document.getElementById('serialInput');
+    const verifyError = document.getElementById('verifyError');
+
+    let selectedStudent = null;
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[ە]/g, 'ه')
+        .replace(/[ێي]/g, 'ی')
+        .replace(/[ك]/g, 'ک')
+        .replace(/[ۆ]/g, 'و')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function formatCurrency(num) {
+      return Number(num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    searchInput.addEventListener('input', () => {
+      const query = normalizeText(searchInput.value);
+      if (!query) {
+        searchResults.classList.add('hidden');
+        searchResults.innerHTML = '';
+        return;
+      }
+
+      const matches = students.filter(
+        (s) =>
+          normalizeText(s.ku).includes(query) ||
+          normalizeText(s.en).includes(query)
+      );
+
+      searchResults.innerHTML = '';
+      if (matches.length === 0) {
+        searchResults.innerHTML = `
+          <div class="p-4 text-center text-sm text-slate-500">
+            هیچ قوتابییەک بەو ناوە نەدۆزرایەوە.
+          </div>
+        `;
+      } else {
+        matches.forEach((student) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className =
+            'w-full text-right px-5 py-3.5 hover:bg-softBg transition-colors flex items-center justify-between gap-3 cursor-pointer';
+          item.innerHTML = `
+            <div>
+              <p class="font-bold text-navy text-base">${student.ku}</p>
+              <p class="text-xs text-slate-500 font-medium" dir="ltr">${student.en}</p>
+            </div>
+            <span class="shrink-0 bg-navy/10 text-navy text-xs font-bold px-3 py-1 rounded-full">
+              هۆبەی ${student.group}
+            </span>
+          `;
+          item.addEventListener('click', () => selectStudent(student));
+          searchResults.appendChild(item);
+        });
+      }
+      searchResults.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.add('hidden');
+      }
+    });
+
+    function selectStudent(student) {
+      selectedStudent = student;
+      searchResults.classList.add('hidden');
+      document.getElementById('selectedNameKu').textContent = student.ku;
+      document.getElementById('selectedNameEn').textContent = student.en;
+      document.getElementById('selectedGroup').textContent = `هۆبەی ${student.group}`;
+      serialInput.value = '';
+      verifyError.classList.add('hidden');
+
+      step1Search.classList.add('hidden');
+      step2Verify.classList.remove('hidden');
+      setTimeout(() => serialInput.focus(), 100);
+    }
+
+    backToSearchBtn.addEventListener('click', () => {
+      step2Verify.classList.add('hidden');
+      step1Search.classList.remove('hidden');
+      verifyError.classList.add('hidden');
+      searchInput.focus();
+    });
+
+    verifyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!selectedStudent) return;
+
+      const enteredSerial = serialInput.value.trim();
+      if (enteredSerial !== selectedStudent.code) {
+        verifyError.classList.remove('hidden');
+        return;
+      }
+
+      verifyError.classList.add('hidden');
+      step2Verify.classList.add('hidden');
+
+      const paid = selectedStudent.amount - selectedStudent.balance;
+      const isEligible = selectedStudent.amount === 0 || paid >= selectedStudent.amount * 0.5;
+
+      if (isEligible) {
+        renderReportCard(selectedStudent);
+        step3ReportCard.classList.remove('hidden');
+      } else {
+        renderTrilingualNotice(selectedStudent);
+        step3Notice.classList.remove('hidden');
+      }
+    });
+
+    function renderReportCard(student) {
+      document.getElementById('rcNameKu').textContent = student.ku;
+      document.getElementById('rcNameEn').textContent = student.en;
+      document.getElementById('rcGroup').textContent = `هۆبەی ${student.group}`;
+      document.getElementById('rcSerial').textContent = student.code;
+
+      const tbody = document.getElementById('rcGradesBody');
+      tbody.innerHTML = '';
+
+      let totalSum = 0;
+      SUBJECTS.forEach((subj, index) => {
+        const scores = student.grades[subj.key];
+        totalSum += scores[4];
+
+        const tr = document.createElement('tr');
+        tr.className = index % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+        tr.innerHTML = `
+          <td class="py-3 px-4 text-right font-bold text-slate-800">
+            ${subj.ku}
+            <span class="block text-[11px] font-normal text-slate-400" dir="ltr">${subj.en}</span>
+          </td>
+          <td class="py-3 px-2 text-slate-700">${scores[0]}</td>
+          <td class="py-3 px-2 text-slate-700">${scores[1]}</td>
+          <td class="py-3 px-2 text-slate-700">${scores[2]}</td>
+          <td class="py-3 px-2 text-slate-700">${scores[3]}</td>
+          <td class="py-3 px-3 font-extrabold text-navy bg-navy/5">${scores[4]}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const average = (totalSum / SUBJECTS.length).toFixed(1);
+      document.getElementById('rcAverage').textContent = `%${average}`;
+    }
+
+    function renderTrilingualNotice(student) {
+      const halfAmount = `${formatCurrency(Math.round(student.amount / 2))} IQD`;
+
+      document.getElementById('msgKu').textContent =
+        `ببورن بەخێوکاری قوتابی ${student.first_ku}، ئێوە پێویستە نیوەی بڕی ${halfAmount} بدەن بە ئیدارەی قوتابخانە، بەڵام تۆ لەو بڕە کەمترت داوە، بۆیە ناتوانیت لێرەوە نمرەکانی منداڵەکەت ببینیت، تکایە سەردانی کارگێڕیی قوتابخانە بکە بۆ وەرگرتنەوەو بینینەوەی نمرەی منداڵەکەت.`;
+
+      document.getElementById('msgAr').textContent =
+        `عذراً ولي أمر الطالب ${student.first_en}، يجب عليكم دفع نصف مبلغ ${halfAmount} لإدارة المدرسة، ولكنك دفعت أقل من هذا المبلغ، لذلك لا يمكنك مشاهدة درجات طفلك هنا، يرجى مراجعة إدارة المدرسة لاستلام والاطلاع على درجات طفلك.`;
+
+      document.getElementById('msgEn').textContent =
+        `Sorry guardian of student ${student.first_en}, you must pay half of ${halfAmount} to the school administration, but you have paid less than that amount, so you cannot view your child's grades here. Please visit the school administration to receive and view your child's grades.`;
+    }
+
+    function resetPortal() {
+      selectedStudent = null;
+      searchInput.value = '';
+      serialInput.value = '';
+      searchResults.classList.add('hidden');
+      verifyError.classList.add('hidden');
+      step2Verify.classList.add('hidden');
+      step3ReportCard.classList.add('hidden');
+      step3Notice.classList.add('hidden');
+      step1Search.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
